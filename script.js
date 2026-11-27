@@ -110,4 +110,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', revealOnScroll);
     revealOnScroll(); // Trigger once on load
+
+    // Infinite Marquee for Authorizations & Certifications
+    const initAuthorizationsMarquee = () => {
+        const track = document.getElementById('authorizationsMarqueeTrack');
+        if (!track) return;
+
+        const initialGroup = track.querySelector('.marquee-group');
+        if (!initialGroup) return;
+
+        // Cache original base items
+        if (!track._originalItems) {
+            track._originalItems = Array.from(initialGroup.querySelectorAll('.marquee-item')).map(item => item.cloneNode(true));
+        }
+
+        const baseItems = track._originalItems;
+        if (!baseItems || baseItems.length === 0) return;
+
+        // Calculate repetitions so each group comfortably spans wide screens
+        const approxItemWidth = 290; // card width + gap
+        const minTargetWidth = Math.max(window.innerWidth * 1.5, 2400);
+        const repetitions = Math.max(4, Math.ceil(minTargetWidth / (baseItems.length * approxItemWidth)));
+
+        // Populate initial group
+        initialGroup.innerHTML = '';
+        for (let i = 0; i < repetitions; i++) {
+            baseItems.forEach(item => {
+                initialGroup.appendChild(item.cloneNode(true));
+            });
+        }
+
+        // Remove any previous duplicate group
+        const existingClone = track.querySelector('.marquee-group-clone');
+        if (existingClone) existingClone.remove();
+
+        // Create duplicate group for seamless infinite loop
+        const cloneGroup = initialGroup.cloneNode(true);
+        cloneGroup.classList.add('marquee-group-clone');
+        cloneGroup.setAttribute('aria-hidden', 'true');
+        track.appendChild(cloneGroup);
+    };
+
+    initAuthorizationsMarquee();
+
+    let resizeMarqueeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeMarqueeTimer);
+        resizeMarqueeTimer = setTimeout(initAuthorizationsMarquee, 300);
+    });
 });

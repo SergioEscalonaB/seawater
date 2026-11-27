@@ -775,6 +775,176 @@ body {
 }
 
 /* ==========================================
+   AUTHORIZATIONS & CERTIFICATIONS (INFINITE MARQUEE)
+   ========================================== */
+.authorizations-section {
+    padding: 4.5rem 0 5rem;
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.authorizations-header {
+    text-align: center;
+    margin-bottom: 2.75rem;
+}
+
+.authorizations-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 180, 216, 0.08);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.4rem 1.1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 180, 216, 0.25);
+    margin-bottom: 0.85rem;
+}
+
+.authorizations-badge i {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+}
+
+.authorizations-title {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.authorizations-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* Shopify-style Infinite Scrolling Marquee */
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 1.25rem 0;
+    display: flex;
+    user-select: none;
+    /* Soft edge fade mask identical to modern Shopify brand carousels */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, transparent 100%);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marqueeScrollToRight 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    padding-right: 4rem; /* Exactly matches gap for zero-jitter transition */
+    flex-shrink: 0;
+}
+
+.marquee-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    min-width: 230px;
+    padding: 1rem 2.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(10, 37, 64, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(10, 37, 64, 0.04);
+    transition: var(--transition);
+    cursor: default;
+}
+
+.marquee-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(0, 180, 216, 0.16);
+}
+
+.marquee-item img {
+    max-height: 72px;
+    max-width: 170px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.marquee-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Moves to the right continuously and infinitely */
+@keyframes marqueeScrollToRight {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .authorizations-section {
+        padding: 3.5rem 0;
+    }
+    .authorizations-title {
+        font-size: 1.45rem;
+    }
+    .authorizations-subtitle {
+        font-size: 0.85rem;
+        padding: 0 1rem;
+    }
+    .marquee-track {
+        animation-duration: 22s;
+    }
+    .marquee-group {
+        gap: 2.5rem;
+        padding-right: 2.5rem;
+    }
+    .marquee-item {
+        height: 88px;
+        min-width: 175px;
+        padding: 0.75rem 1.6rem;
+    }
+    .marquee-item img {
+        max-height: 56px;
+        max-width: 130px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+    .marquee-wrapper {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* ==========================================
    FOOTER
    ========================================== */
 .footer {
